@@ -9,7 +9,7 @@ pipeline {
 
         stage('Clone Repository') {
             steps {
-                git 'https://github.com/YOUR_USERNAME/jenkins-demo-app.git'
+                git 'git remote add origin https://github.com/NaveenSingam/node-jenkins-ci-cd.git'
             }
         }
 
