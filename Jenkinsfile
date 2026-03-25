@@ -1,17 +1,7 @@
 pipeline {
     agent any
 
-    environment {
-        IMAGE_NAME = "jenkins-demo-app"
-    }
-
     stages {
-
-        stage('Clone Repository') {
-            steps {
-                git 'https://github.com/NaveenSingam/node-jenkins-ci-cd.git'
-            }
-        }
 
         stage('Install Dependencies') {
             steps {
@@ -27,13 +17,13 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $IMAGE_NAME .'
+                sh 'docker build -t node-jenkins-app .'
             }
         }
 
         stage('Run Container') {
             steps {
-                sh 'docker run -d -p 3000:3000 $IMAGE_NAME'
+                sh 'docker run -d -p 3000:3000 node-jenkins-app'
             }
         }
     }
